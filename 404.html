@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art:mark</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600&family=Noto+Sans+KR:wght@400;500&display=swap">
+<style>
+  /* 작가 주소 artmark.co.kr/<아이디> 를 앱이 없는 기기(또는 컴퓨터)에서 열었을 때 보이는 짧은 안내.
+     앱이 깔린 폰에서는 이 페이지 대신 앱의 작가 홈이 바로 열림(.well-known 의 두 파일).
+     설치 주소는 아래 STORE 두 줄만 고치면 됨(앱스토어·플레이 스토어에 나오면 그 주소로) */
+  :root { --bg:#F6F6F3; --fg:#111111; --sub:#777777; --line:#111111; color-scheme:light; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--fg); font:15px/1.6 "Inter","Noto Sans KR",system-ui,sans-serif;
+         padding:0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right)); display:flex; }
+  .wrap { width:100%; max-width:520px; margin:auto; padding:48px 0; display:grid; gap:22px; }
+  .logo { font:400 28px/1 "Bebas Neue",Impact,sans-serif; letter-spacing:.02em; border-bottom:1px solid var(--line); padding-bottom:14px; }
+  h1 { font:400 clamp(48px,13vw,84px)/.9 "Bebas Neue",Impact,sans-serif; margin:0; overflow-wrap:anywhere; }
+  p { margin:0; color:var(--sub); font-family:"Noto Sans KR","Inter",sans-serif; }
+  .btns { display:grid; gap:10px; }
+  a.main { display:block; text-align:center; background:var(--fg); color:#fff; text-decoration:none; padding:15px; font:500 15px "Noto Sans KR",sans-serif; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  a.store { display:block; text-align:center; border:1px solid var(--fg); color:var(--fg); text-decoration:none; padding:12px; font:600 13px "Inter",sans-serif; letter-spacing:.04em; }
+  a:focus-visible { outline:2px solid #E0453F; outline-offset:3px; }
+  .hint { font-size:13px; }
+  .notfound .artist { display:none; }
+  .artistpage .missing { display:none; }
+</style>
+</head>
+<body>
+<main class="wrap" id="page">
+  <div class="logo">ART:MARK</div>
+  <h1 id="who"></h1>
+  <p class="artist">이 작가의 사진은 Art:mark 앱에서 볼 수 있어요.<br>See this artist's photos in the Art:mark app.</p>
+  <p class="artist hint">앱을 설치하고 로그인하면 이 작가 페이지로 바로 가요.<br>Install the app and sign in — you'll land right on this artist.</p>
+  <p class="missing">페이지를 찾지 못했어요. · Page not found.</p>
+  <div class="btns">
+    <a class="main artist" id="open" href="#">Art:mark 앱에서 열기 · Open in app</a>
+    <div class="row">
+      <a class="store" id="ios" href="#">iPhone</a>
+      <a class="store" id="android" href="#">Android</a>
+    </div>
+  </div>
+</main>
+<script>
+  var STORE = {
+    ios: 'https://testflight.apple.com/join/ANDmaBRz',
+    android: 'https://drive.google.com/file/d/1gzyGSuoDtXy3h_Qr_AjPuy88ubsKoJ7f/view?usp=drivesdk'
+  };
+  document.getElementById('ios').href = STORE.ios;
+  document.getElementById('android').href = STORE.android;
+  var seg = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, '')).toLowerCase();
+  var ok = /^[a-z0-9][a-z0-9._-]{1,29}$/.test(seg);
+  var page = document.getElementById('page');
+  page.className += ok ? ' artistpage' : ' notfound';
+  if (ok) {
+    document.getElementById('who').textContent = '@' + seg;
+    document.title = '@' + seg + ' · Art:mark';
+    // 앱이 깔려 있는데 다른 앱(인스타그램 안 브라우저 등)이 이 페이지를 열었을 때: 앱 주소로 한 번 더 시도
+    document.getElementById('open').href = 'artmark:///u/' + encodeURIComponent(seg);
+    // 설치 버튼을 누르면 이 작가 주소(+ 복사한 시각)를 클립보드에 넣어 둠 → 앱을 처음 켜고 로그인하면 이 작가로 감 (앱 lib/deferred-artist-link)
+    ['ios', 'android'].forEach(function (k) {
+      document.getElementById(k).addEventListener('click', function (e) {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+        e.preventDefault();
+        var go = function () { location.href = STORE[k]; };
+        navigator.clipboard.writeText('https://artmark.co.kr/' + seg + '?i=' + Math.floor(Date.now() / 1000)).then(go, go);
+      });
+    });
+  }
+</script>
+</body>
+</html>

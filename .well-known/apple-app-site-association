@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["KZHU7NQC6J.com.mark55.artmark"],
+        "components": [
+          { "/": "/", "exclude": true },
+          { "/": "/account-deletion*", "exclude": true },
+          { "/": "/.well-known/*", "exclude": true },
+          { "/": "/?*", "comment": "작가 주소 artmark.co.kr/<아이디>" }
+        ]
+      }
+    ]
+  }
+}

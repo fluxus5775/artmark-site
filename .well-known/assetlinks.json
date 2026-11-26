@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mark55.artmark",
+      "sha256_cert_fingerprints": ["6A:84:BF:D9:AC:07:CE:D6:8C:E2:08:7E:91:18:18:07:8F:02:D4:5B:3B:63:E1:61:CF:35:10:46:82:FA:2C:C1"]
+    }
+  }
+]
